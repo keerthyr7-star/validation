@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <form action="" onsubmit="submitData(event)">
+           
+            <label for="username">Username:</label>
+            <input type="text" placeholder="Enter your name here" id="username"><br><br>
+            <label for="email">Email:</label>
+            <input type="email" placeholder="Enter email" id="email"><br><br>
+            <label for="password">Password:</label>
+            <input type="password" placeholder="Enter password" id="password"><br><br>
+            <button>Submit</button>
+
+        </form>
+
+        <script>
+            let username = document.getElementById("username")
+            let email = document.getElementById("email")
+            let password = document.getElementById("password")
+            let passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,15}$/
+           
+
+            function submitData(e){
+                alert("started") 
+                e.preventDefault(); 
+                console.log(e);
+
+
+            if(!username.value || !email.value || !password.value){
+                alert("fills all the field")
+                return
+            
+            }
+
+             else if(!email.value.includes("@") || !email.value.includes(".") ){
+                alert("Enter valid email")
+                return
+            }
+
+            else if(password.value.length < 6 || password.value.length > 15){
+                alert("Password must be 6 to 15 letters")
+                return
+            }
+
+            else if(!passwordPattern.test(password.value)){
+                alert("add specia characters or letters or numbers")
+                return
+            }
+           
+            else{
+                 let formObject = {
+                username: username.value,
+                email: email.value,
+                password: password.value
+
+            }
+            console.log(formObject);
+                
+            let formObjectdata = localStorage.setItem("formData", JSON.stringify(formObject))
+
+            console.log(localStorage.getItem("formData"));
+
+            alert("data saved")
+            }
+            window.location.href = "login.html"
+            
+            }
+
+           
+        </script>
+</body>
+</html>

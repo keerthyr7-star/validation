@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <form action="" onsubmit="submitloginData(event)" id="loginForm">
+           
+           
+            <label for="email">Email:</label>
+            <input type="email" placeholder="Enter email" id="email"><br><br>
+            <label for="password">Password:</label>
+            <input type="password" placeholder="Enter password" id="password"><br><br>
+            <label for="confirmpassword">Confirm Password:</label>
+            <input type="password" placeholder="Enter password" id="confirmpassword"><br><br>
+            <button type="submit">Submit</button>
+
+        </form>
+        <script>
+            let email = document.getElementById("email")
+            let password = document.getElementById("password")
+            let confirmpassword = document.getElementById("confirmpassword");
+            let loginForm = document.getElementById("loginForm")
+            
+
+            function submitloginData(e){
+                e.preventDefault();
+
+                if(!email.value || !password.value ||! confirmpassword.value){
+                    alert("fill all the field")
+                }else if(password.value !== confirmpassword.value){
+                    alert("password mismatch")
+                }
+                else{
+                     let loginObj = {
+                    email: email.value,
+                    password: password.value,
+                    confirmpassword: confirmpassword.value
+                    }
+                    console.log(loginObj);
+
+                    let loginObjData = localStorage.setItem("submitloginData", JSON.stringify(loginObj))
+                    console.log(localStorage.getItem("submitloginData"));
+
+                    alert("login Successfully")
+                    console.log("before reset")
+
+                    setTimeout(() =>{
+                        console.log("settime");
+                        
+                        loginForm.reset()
+                    },)
+                    
+
+                    console.log("after seat");
+                    
+
+
+                }
+                
+            }
+        </script>
+</body>
+</html>
